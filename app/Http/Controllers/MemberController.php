@@ -5,20 +5,9 @@ namespace App\Http\Controllers;
 class MemberController extends Controller
 {
     public function index()
-    {
-        $members = [
-            'Andi',
-            'Budi',
-            'Citra',
-            'Dewi',
-            'Eko'
-        ];
+{
+    $members = \App\Models\Member::orderBy('name')->get();
 
-        return view('members.index', compact('members'));
-    }
-
-    public function show($id)
-    {
-        return 'ID Member: ' . $id;
-    }
+    return view('members.index', compact('members'));
+}
 }

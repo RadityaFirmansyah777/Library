@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BorrowingController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MemberController;
@@ -23,6 +24,10 @@ Route::post('/logout', [AuthController::class, 'logout'])
     Route::middleware(['auth', 'can:manage-users'])->group(function () {
     Route::resource('users', UserController::class)
         ->except(['show']);
+    Route::patch(
+    '/borrowings/{borrowing}/return',
+    [BorrowingController::class, 'returnBook']
+)->name('borrowings.return');
     });
 
 Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
@@ -35,4 +40,13 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
     Route::get('/members', [MemberController::class, 'index']);
     Route::get('/members/{id}', [MemberController::class, 'show']);
 
+
+    Route::get('/borrowings', [BorrowingController::class, 'index'])
+        ->name('borrowings.index');
+
+    Route::get('/borrowings/create', [BorrowingController::class, 'create'])
+        ->name('borrowings.create');
+
+    Route::post('/borrowings', [BorrowingController::class, 'store'])
+        ->name('borrowings.store');
 });

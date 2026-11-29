@@ -1,6 +1,10 @@
 <?php
-
 namespace App\Http\Controllers;
+
+use App\Models\Book;
+use App\Models\Category;
+use App\Models\Member;
+use App\Models\Borrowing;
 
 class DashboardController extends Controller
 {
@@ -9,16 +13,20 @@ class DashboardController extends Controller
         $title = 'Library System Dashboard';
         $description = 'Selamat datang di Sistem Informasi Perpustakaan.';
 
-        $totalBooks = 5;
-        $totalCategories = 5;
-        $totalMembers = 5;
+        $totalBooks = Book::count();
+        $totalCategories = Category::count();
+        $totalMembers = Member::count();
+        $totalBorrowings = Borrowing::count();
+        $activeBorrowings = Borrowing::where('status', 'borrowed')->count();
 
         return view('dashboard.index', compact(
             'title',
             'description',
             'totalBooks',
             'totalCategories',
-            'totalMembers'
+            'totalMembers',
+            'totalBorrowings',
+            'activeBorrowings'
         ));
     }
 }

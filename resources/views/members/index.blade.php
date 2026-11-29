@@ -8,7 +8,11 @@
 
     <ul>
         @foreach ($members as $member)
-            <li>{{ $member }}</li>
-        @endforeach
+    <tr>
+        <td>{{ $member->member_code }}</td>
+        <td>{{ $member->name }}</td>
+        <td>{{ $member->phone ?? '-' }}</td>
+    </tr>
+@endforeach
     </ul>
 @endsection
