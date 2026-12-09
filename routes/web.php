@@ -9,6 +9,7 @@ use App\Http\Controllers\MemberController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 
+// Guest routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
@@ -17,29 +18,27 @@ Route::middleware('guest')->group(function () {
         ->name('login.submit');
 });
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->middleware('auth')
-    ->name('logout');
-
-    Route::middleware(['auth', 'can:manage-users'])->group(function () {
-    Route::resource('users', UserController::class)
-        ->except(['show']);
-    Route::patch(
-    '/borrowings/{borrowing}/return',
-    [BorrowingController::class, 'returnBook']
-)->name('borrowings.return');
-    });
-
 Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
-    Route::get('/', [DashboardController::class, 'index']);
-    Route::get('/dashboard', [DashboardController::class, 'index']);
+
+    Route::get('/', [DashboardController::class, 'index'])
+        ->name('home');
+
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
 
     Route::resource('books', BookController::class);
 
-    Route::get('/categories', [CategoryController::class, 'index']);
-    Route::get('/members', [MemberController::class, 'index']);
-    Route::get('/members/{id}', [MemberController::class, 'show']);
+    Route::get('/categories', [CategoryController::class, 'index'])
+        ->name('categories.index');
 
+    Route::get('/members', [MemberController::class, 'index'])
+        ->name('members.index');
+
+    Route::get('/members/{id}', [MemberController::class, 'show'])
+        ->name('members.show');
 
     Route::get('/borrowings', [BorrowingController::class, 'index'])
         ->name('borrowings.index');
@@ -49,4 +48,15 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
     Route::post('/borrowings', [BorrowingController::class, 'store'])
         ->name('borrowings.store');
+
+    Route::patch(
+        '/borrowings/{borrowing}/return',
+        [BorrowingController::class, 'returnBook']
+    )->name('borrowings.return');
+});
+
+
+Route::middleware(['auth', 'can:manage-users'])->group(function () {
+    Route::resource('users', UserController::class)
+        ->except(['show']);
 });

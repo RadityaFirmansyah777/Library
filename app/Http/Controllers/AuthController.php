@@ -10,7 +10,8 @@ class AuthController extends Controller
     {
         return view('auth.login');
     }
-        public function login(Request $request)
+
+    public function login(Request $request)
     {
         $credentials = $request->validate([
             'email' => 'required|email',
@@ -20,7 +21,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('books.index'));
+            return redirect()->route('dashboard');
         }
 
         return back()
@@ -29,7 +30,8 @@ class AuthController extends Controller
             ])
             ->onlyInput('email');
     }
-        public function logout(Request $request)
+
+    public function logout(Request $request)
     {
         Auth::logout();
 
